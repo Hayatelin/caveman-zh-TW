@@ -1,0 +1,9 @@
+{
+  "name": "caveman-zh-TW",
+  "version": "1.0.0",
+  "description": "Caveman 繁體中文版：讓 AI agent 用極簡風格回話，輸出 token 少 65%，技術內容零損失。",
+  "author": {
+    "name": "VictorLin",
+    "url": "https://github.com/Hayatelin"
+  }
+}

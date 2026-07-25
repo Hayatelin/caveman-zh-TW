@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "caveman-zh-TW",
+  "description": "Caveman 繁體中文版：讓 AI agent 用極簡風格回話，輸出 token 少 65%，技術內容零損失。",
+  "owner": {
+    "name": "VictorLin",
+    "url": "https://github.com/Hayatelin"
+  },
+  "plugins": [
+    {
+      "name": "caveman-zh-TW",
+      "description": "Caveman 繁體中文版：讓 AI agent 用極簡風格回話，輸出 token 少 65%，技術內容零損失。",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

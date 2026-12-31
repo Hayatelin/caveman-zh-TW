@@ -27,8 +27,23 @@ class ValidationResult:
         self.warnings.append(msg)
 
 
+def normalize_newlines(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def decode_utf8(data: bytes, path: Path) -> str:
+    """Strict UTF-8 decode. BOM dropped, newlines normalized to LF."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as e:
+        raise ValueError(
+            f"{path} 不是有效的 UTF-8，已中止：原檔沒有改動，也沒有建立備份。請先另存成 UTF-8 再執行。（{e.reason}, byte {e.start}）"
+        ) from e
+    return normalize_newlines(text)
+
+
 def read_file(path: Path) -> str:
-    return path.read_text(errors="ignore")
+    return decode_utf8(path.read_bytes(), path)
 
 
 # ---------- Extractors ----------
